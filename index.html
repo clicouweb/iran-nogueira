@@ -81,10 +81,39 @@ a{color:inherit}
 .infl b{color:var(--ink)}
 @media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}.about .ph{max-width:440px;margin:0 auto 40px}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
-.gal{columns:3 260px;column-gap:14px;margin-top:40px}
-.gal figure{margin:0 0 14px;break-inside:avoid;border-radius:18px;overflow:hidden;cursor:zoom-in;position:relative}
-.gal img{width:100%;transition:transform .5s}
-.gal figure:hover img{transform:scale(1.04)}
+/* Álbuns de fotos (capas clicáveis) */
+.albums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:40px}
+.album{position:relative;border-radius:20px;overflow:hidden;cursor:pointer;aspect-ratio:3/2;border:1px solid var(--line);padding:0;background:var(--card)}
+.album img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.album:hover img{transform:scale(1.06)}
+.album .ov{position:absolute;inset:0;background:linear-gradient(transparent 32%,#000d);display:flex;flex-direction:column;justify-content:flex-end;padding:22px;text-align:left}
+.album .atitle{font:400 30px Anton;text-transform:uppercase;line-height:1;color:#fff}
+.album .cnt{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);font-weight:700;margin-top:8px}
+.album::after{content:"";position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;background:#0b0908aa;border:1px solid #ffffff33;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%23f0a73a' stroke-width='2' stroke-linecap='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='3'/%3E%3Ccircle cx='8.5' cy='8.5' r='1.6'/%3E%3Cpath d='m21 15-5-5L5 21'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center}
+
+/* Visualizador do álbum */
+.viewer{position:fixed;inset:0;z-index:80;background:#0b0908;display:none;flex-direction:column;overflow:hidden}
+.viewer.on{display:flex}
+.vhead{display:flex;align-items:center;gap:14px;padding:16px max(4vw,16px);border-bottom:1px solid var(--line);background:#0b0908;flex:none}
+.vhead .vtitle{font:400 24px Anton;text-transform:uppercase;margin-right:auto}
+.vhead .vcount{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);font-weight:700}
+.vclose{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:transparent;color:#fff;font-size:26px;line-height:1;cursor:pointer;flex:none}
+.vgrid{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;align-content:start;padding:18px max(4vw,16px) 30px}
+.vgrid figure{margin:0;border-radius:14px;overflow:hidden;cursor:zoom-in;background:var(--card)}
+.vgrid img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .5s}
+.vgrid figure:hover img{transform:scale(1.04)}
+.vcredit{flex:none;color:var(--mute);font-size:13px;padding:12px max(4vw,16px);border-top:1px solid var(--line)}
+
+.contact{text-align:center;background:radial-gradient(60% 80% at 50% 0%,#f0a73a26,transparent 70%),var(--bg)}
+.contact h2{font-size:clamp(46px,8vw,110px)}
+.contact .lead{margin:18px auto 30px}
+.contact .cta{justify-content:center}
+.mail{display:inline-block;margin-top:26px;font-size:18px;color:var(--amber);text-decoration:none;border-bottom:1px solid #f0a73a66}
+footer{padding:30px max(5vw,18px);border-top:1px solid var(--line);color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+
+.shoot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+.shoot img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;cursor:zoom-in}
+@media(max-width:700px){.shoot{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.shoot img:first-child{grid-column:span 2}}
 
 .events{background:linear-gradient(180deg,var(--bg2),var(--bg))}
 .ev{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:40px}
@@ -97,36 +126,22 @@ a{color:inherit}
 .stages b{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-right:6px}
 .stages span{background:var(--card);border:1px solid var(--line);border-radius:30px;padding:6px 14px;font-size:14px}
 
-.shoot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
-.shoot img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px}
-@media(max-width:700px){.shoot{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.shoot img:first-child{grid-column:span 2}}
-
-.contact{text-align:center;background:radial-gradient(60% 80% at 50% 0%,#f0a73a26,transparent 70%),var(--bg)}
-.contact h2{font-size:clamp(46px,8vw,110px)}
-.contact .lead{margin:18px auto 30px}
-.contact .cta{justify-content:center}
-.mail{display:inline-block;margin-top:26px;font-size:18px;color:var(--amber);text-decoration:none;border-bottom:1px solid #f0a73a66}
-footer{padding:30px max(5vw,18px);border-top:1px solid var(--line);color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+/* Lightbox (imagem única com navegação) */
 .lb{position:fixed;inset:0;z-index:90;background:#000e;display:none;align-items:center;justify-content:center;padding:20px}
-.lb.on{display:flex}.lb img{max-height:88vh;border-radius:14px}
-.lb button{position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:0;background:#ffffff22;color:#fff;font-size:24px;cursor:pointer}
-.fade{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s}.fade.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.fade{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.gal img,.btn{transition:none}}
+.lb.on{display:flex}.lb img{max-height:88vh;max-width:92vw;border-radius:14px}
+.lb button{position:absolute;border:0;background:#ffffff22;color:#fff;cursor:pointer}
+.lbx{top:14px;right:14px;width:46px;height:46px;border-radius:50%;font-size:24px}
+.lbnav{top:50%;transform:translateY(-50%);width:54px;height:54px;border-radius:50%;font-size:30px;line-height:1}
+.lbprev{left:14px}.lbnext{right:14px}
+.lbnav[hidden]{display:none}
+@media(max-width:700px){.lbnav{width:44px;height:44px;font-size:24px}.lbprev{left:8px}.lbnext{right:8px}}
 
-.wed{background:radial-gradient(60% 50% at 50% 0%,#8e1d2433,transparent 70%),var(--bg)}
-.wed .feat{margin:40px 0 0;border-radius:24px;overflow:hidden;position:relative;cursor:zoom-in}
-.wed .feat img{width:100%;aspect-ratio:16/8;object-fit:cover}
-.wed .feat figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 28px 22px;background:linear-gradient(transparent,#000c);font-size:15px;color:#e9dccb}
-.wgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
-.wgrid figure{margin:0;border-radius:16px;overflow:hidden;cursor:zoom-in}
-.wgrid img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .5s}
-.wgrid figure:hover img{transform:scale(1.05)}
-.wgrid figure.big{grid-column:span 2;grid-row:span 2}.wgrid figure.big img{aspect-ratio:auto;height:100%}
-.credit{margin-top:14px;font-size:13px;color:var(--mute)}
-@media(max-width:760px){.wgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.wed .feat img{aspect-ratio:4/3}}
-[hidden]{display:none!important}
+.fade{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s}.fade.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.fade{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.album img,.btn{transition:none}}
+
 .dvd{background:radial-gradient(ellipse at 20% 0%,#8e1d2455,transparent 60%),var(--bg2)}
-.dvdg{display:grid;grid-template-columns:minmax(0,440px) 1fr;gap:56px;align-items:center}
+.dvdg{display:grid;grid-template-columns:minmax(0,440px) 1fr;gap:56px;align-items:start}
+.flyers{display:grid;gap:16px}
 .dvdg .flyer{width:100%;border-radius:18px;box-shadow:0 30px 80px #000a;cursor:zoom-in}
 .dvdinfo h2 small{display:block;font:700 15px Manrope;letter-spacing:.2em;color:var(--amber2);margin-top:10px}
 .dl{list-style:none;padding:0;margin:26px 0;display:grid;gap:14px}
@@ -136,13 +151,14 @@ footer{padding:30px max(5vw,18px);border-top:1px solid var(--line);color:var(--m
 .cd b{display:block;font:400 34px Anton;color:var(--amber)}.cd span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .badge{display:inline-block;background:var(--wine);color:#fff;font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:8px 14px;border-radius:30px;margin-bottom:16px}
 @media(max-width:860px){.dvdg{grid-template-columns:1fr;gap:32px}.dvdg .flyer{max-width:420px;margin:auto;display:block}}
-.credit{flex-basis:100%;border-top:1px solid var(--line);padding-top:14px;margin-top:4px;font-size:13px;color:var(--mute)}.credit a{color:var(--amber);font-weight:700;text-decoration:none}.credit a:hover{text-decoration:underline}
+.credit{border-top:1px solid var(--line);padding-top:14px;margin-top:4px;font-size:13px;color:var(--mute)}.credit a{color:var(--amber);font-weight:700;text-decoration:none}.credit a:hover{text-decoration:underline}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <header class="top" id="top">
   <a class="logo" href="#inicio">IRAN <span>NOGUEIRA</span></a>
-  <nav class="nav" id="nav"><a href="#dvd">DVD</a><a href="#musica">Música</a><a href="#sobre">Sobre</a><a href="#palco">Palco</a><a href="#aovivo">Ao vivo</a><a href="#casamento">Casamento</a><a href="#shows">Shows</a><a href="#contato">Contato</a></nav>
+  <nav class="nav" id="nav"><a href="#dvd">DVD</a><a href="#musica">Música</a><a href="#sobre">Sobre</a><a href="#album">Fotos</a><a href="#shows">Shows</a><a href="#contato">Contato</a></nav>
   <a class="btn btn-a" href="#contato">Contratar show</a>
   <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" stroke="#fff" stroke-width="1.8" fill="none"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
 </header>
@@ -163,12 +179,16 @@ footer{padding:30px max(5vw,18px);border-top:1px solid var(--line);color:var(--m
 
 <section class="band dvd" id="dvd">
   <div class="wrap dvdg">
-    <img class="flyer fade" src="img/dvd.jpg" alt="Gravação do DVD Pocket Iran Nogueira – 08/12 em Guararema-SP">
+    <div class="flyers fade">
+      <img class="flyer" src="img/dvd-loubet.jpg" alt="Flyer da gravação do DVD de Iran Nogueira com participação especial de Loubet – 08/12 em Guararema-SP">
+      <img class="flyer" src="img/dvd-pocket.jpg" alt="Flyer do DVD Pocket Iran Nogueira com participação nacional – 08/12 em Guararema-SP" loading="lazy">
+    </div>
     <div class="dvdinfo">
-      <span class="badge">Com participação nacional</span>
+      <span class="badge">Com participação especial de Loubet</span>
       <div class="eyebrow">Evento especial</div>
-      <h2>Gravação do <span class="gold">DVD Pocket</span><small>Iran Nogueira ao vivo</small></h2>
+      <h2>Gravação do <span class="gold">DVD</span><small>Iran Nogueira ao vivo</small></h2>
       <ul class="dl">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 9.2 7.6 3 8.5l4.5 4.4L6.4 19 12 16.1 17.6 19l-1.1-6.1L21 8.5l-6.2-.9Z"/></svg><div><b>Participação especial de Loubet</b><span>convidado da noite na gravação do DVD</span></div></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><div><b>Terça, 08 de dezembro</b><span>A partir das 19h30</span></div></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b>Rua Bolívia, 460</b><span>Guanabara – Guararema/SP</span></div></li>
       </ul>
@@ -176,7 +196,7 @@ footer{padding:30px max(5vw,18px);border-top:1px solid var(--line);color:var(--m
       <p class="lead">Você é nosso convidado especial para fazer parte desse momento único!</p>
       <div class="cta" style="margin-top:24px">
         <a class="btn btn-a" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Bol%C3%ADvia%2C+460%2C+Guanabara%2C+Guararema+-+SP" target="_blank" rel="noopener">Como chegar</a>
-        <a class="btn btn-o" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Grava%C3%A7%C3%A3o%20do%20DVD%20Pocket%20Iran%20Nogueira&amp;dates=20261208T193000/20261208T235900&amp;ctz=America/Sao_Paulo&amp;location=Rua%20Bol%C3%ADvia%2C%20460%20-%20Guanabara%2C%20Guararema%20-%20SP" target="_blank" rel="noopener">Salvar na agenda</a>
+        <a class="btn btn-o" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Grava%C3%A7%C3%A3o%20do%20DVD%20Iran%20Nogueira%20com%20Loubet&amp;dates=20261208T193000/20261208T235900&amp;ctz=America/Sao_Paulo&amp;location=Rua%20Bol%C3%ADvia%2C%20460%20-%20Guanabara%2C%20Guararema%20-%20SP" target="_blank" rel="noopener">Salvar na agenda</a>
       </div>
     </div>
   </div>
@@ -221,105 +241,25 @@ footer{padding:30px max(5vw,18px);border-top:1px solid var(--line);color:var(--m
   </div>
 </section>
 
-<section class="band" id="palco" style="background:var(--bg2)">
+<section class="band" id="album" style="background:var(--bg2)">
   <div class="wrap">
-    <div class="eyebrow">Ao vivo</div>
-    <h2>No <span class="gold">palco</span></h2>
-    <p class="lead">Energia, emoção e repertório que faz a plateia cantar do começo ao fim.</p>
-    <div class="gal" id="gal">
-      <figure><img src="img/p1.webp" alt="Iran Nogueira cantando ao vivo" loading="lazy"></figure>
-      <figure><img src="img/p4.webp" alt="Iran Nogueira e banda no palco" loading="lazy"></figure>
-      <figure><img src="img/p8.webp" alt="Iran Nogueira cantando" loading="lazy"></figure>
-      <figure><img src="img/p3.webp" alt="Iran Nogueira no palco" loading="lazy"></figure>
-      <figure><img src="img/p6.webp" alt="Iran Nogueira em evento" loading="lazy"></figure>
-      <figure><img src="img/p5.webp" alt="Iran Nogueira com músicos" loading="lazy"></figure>
-      <figure><img src="img/p10.webp" alt="Iran Nogueira em show" loading="lazy"></figure>
-      <figure><img src="img/p7.webp" alt="Iran Nogueira cantando" loading="lazy"></figure>
-      <figure><img src="img/g8.webp" alt="Iran Nogueira e banda no Inverno Guararema 2026" loading="lazy"></figure>
-      <figure><img src="img/g1.webp" alt="Iran Nogueira de blazer vinho cantando" loading="lazy"></figure>
-      <figure><img src="img/g9.webp" alt="Iran Nogueira com sanfona e violão no palco" loading="lazy"></figure>
-      <figure><img src="img/g5.webp" alt="Iran Nogueira cantando sob luz roxa" loading="lazy"></figure>
-      <figure><img src="img/g3.webp" alt="Iran Nogueira cantando em preto e branco" loading="lazy"></figure>
-      <figure><img src="img/g2.webp" alt="Iran Nogueira no palco de blazer vinho" loading="lazy"></figure>
-      <figure><img src="img/g10.webp" alt="Iran Nogueira cantando no Inverno Guararema" loading="lazy"></figure>
-      <figure><img src="img/g7.webp" alt="Iran Nogueira cantando no palco" loading="lazy"></figure>
-      <figure><img src="img/g13.webp" alt="Iran Nogueira no palco do Festival de Inverno de Guararema" loading="lazy"></figure>
-      <figure><img src="img/g4.webp" alt="Iran Nogueira de perfil cantando" loading="lazy"></figure>
-      <figure><img src="img/g11.webp" alt="Iran Nogueira cantando com o sanfoneiro" loading="lazy"></figure>
-      <figure><img src="img/g6.webp" alt="Iran Nogueira conversando com o público" loading="lazy"></figure>
-      <figure><img src="img/g12.webp" alt="Iran Nogueira cantando com o violonista" loading="lazy"></figure>
-      <figure><img src="img/g14.webp" alt="Iran Nogueira cantando com a banda" loading="lazy"></figure>
-      <figure><img src="img/g15.webp" alt="Iran Nogueira e banda sob luz dourada" loading="lazy"></figure>
+    <div class="eyebrow">Galeria</div>
+    <h2>Álbum de <span class="gold">fotos</span></h2>
+    <p class="lead">Clique em um álbum para abrir e ver todas as fotos — do palco aos grandes shows e casamentos.</p>
+    <div class="albums">
+      <div class="album fade" data-album="palco" role="button" tabindex="0" aria-label="Abrir álbum No palco, 23 fotos">
+        <img src="img/g1.webp" alt="Iran Nogueira de blazer vinho cantando no palco" loading="lazy" style="object-position:50% 8%">
+        <span class="ov"><span class="atitle">No palco</span><span class="cnt">23 fotos · ver álbum</span></span>
+      </div>
+      <div class="album fade" data-album="aovivo" role="button" tabindex="0" aria-label="Abrir álbum Ao vivo, 32 fotos">
+        <img src="img/v0.webp" alt="Iran Nogueira ao vivo com a banda" loading="lazy">
+        <span class="ov"><span class="atitle">Ao vivo</span><span class="cnt">32 fotos · ver álbum</span></span>
+      </div>
+      <div class="album fade" data-album="casamento" role="button" tabindex="0" aria-label="Abrir álbum Casamento Kris e Diego, 15 fotos">
+        <img src="img/c14.webp" alt="Iran Nogueira e banda no casamento de Kris e Diego" loading="lazy">
+        <span class="ov"><span class="atitle">Casamento Kris &amp; Diego</span><span class="cnt">15 fotos · ver álbum</span></span>
+      </div>
     </div>
-  </div>
-</section>
-
-
-<section class="band wed" id="aovivo">
-  <div class="wrap">
-    <div class="eyebrow">Ao vivo</div>
-    <h2>Energia de <span class="gold">palco</span></h2>
-    <p class="lead">Telão de LED, banda completa e o público cantando junto do começo ao fim. É assim que Iran Nogueira faz cada show virar um momento inesquecível.</p>
-    <figure class="feat"><img src="img/v0.webp" alt="Iran Nogueira cantando ao vivo com a banda" loading="lazy"></figure>
-    <div class="gal" id="avgal">
-      <figure><img src="img/v1.webp" alt="Iran Nogueira ao vivo, de blazer azul-claro" loading="lazy"></figure>
-      <figure><img src="img/v2.webp" alt="Iran Nogueira ao vivo, de blazer azul-claro" loading="lazy"></figure>
-      <figure><img src="img/v3.webp" alt="Iran Nogueira ao vivo, de blazer azul-claro" loading="lazy"></figure>
-      <figure><img src="img/v4.webp" alt="Iran Nogueira ao vivo, de blazer azul-claro" loading="lazy"></figure>
-      <figure><img src="img/v5.webp" alt="Iran Nogueira ao vivo, de blazer azul-claro" loading="lazy"></figure>
-      <figure><img src="img/v6.webp" alt="Iran Nogueira ao vivo, de blazer azul-claro" loading="lazy"></figure>
-      <figure><img src="img/v7.webp" alt="Iran Nogueira ao vivo, de blazer azul-claro" loading="lazy"></figure>
-      <figure><img src="img/v8.webp" alt="Iran Nogueira ao vivo, de blazer azul-claro" loading="lazy"></figure>
-      <figure><img src="img/v9.webp" alt="Iran Nogueira ao vivo, de blazer azul-claro" loading="lazy"></figure>
-      <figure><img src="img/v10.webp" alt="Iran Nogueira ao vivo, de blazer azul-claro" loading="lazy"></figure>
-      <figure><img src="img/v11.webp" alt="Iran Nogueira ao vivo, de blazer azul-claro" loading="lazy"></figure>
-      <figure><img src="img/v12.webp" alt="Iran Nogueira ao vivo, de blazer azul-claro" loading="lazy"></figure>
-      <figure><img src="img/v13.webp" alt="Iran Nogueira ao vivo, de blazer azul-claro" loading="lazy"></figure>
-      <figure><img src="img/v14.webp" alt="Iran Nogueira ao vivo, de blazer azul-claro" loading="lazy"></figure>
-      <figure><img src="img/v15.webp" alt="Iran Nogueira ao vivo, de blazer azul-claro" loading="lazy"></figure>
-      <figure><img src="img/v16.webp" alt="Iran Nogueira ao vivo, de blazer azul-claro" loading="lazy"></figure>
-      <figure><img src="img/v17.webp" alt="Iran Nogueira ao vivo, de blazer azul-claro" loading="lazy"></figure>
-      <figure><img src="img/v18.webp" alt="Iran Nogueira ao vivo, de blazer azul-claro" loading="lazy"></figure>
-      <figure><img src="img/v19.webp" alt="Iran Nogueira ao vivo, de blazer azul-claro" loading="lazy"></figure>
-      <figure><img src="img/v20.webp" alt="Iran Nogueira ao vivo, de blazer azul-claro" loading="lazy"></figure>
-      <figure><img src="img/v21.webp" alt="Iran Nogueira ao vivo, de blazer azul-claro" loading="lazy"></figure>
-      <figure><img src="img/v22.webp" alt="Iran Nogueira ao vivo, de blazer azul-claro" loading="lazy"></figure>
-      <figure><img src="img/v23.webp" alt="Iran Nogueira ao vivo, de blazer azul-claro" loading="lazy"></figure>
-      <figure><img src="img/v24.webp" alt="Iran Nogueira ao vivo, de blazer azul-claro" loading="lazy"></figure>
-      <figure><img src="img/v25.webp" alt="Iran Nogueira ao vivo, de blazer azul-claro" loading="lazy"></figure>
-      <figure><img src="img/v26.webp" alt="Iran Nogueira ao vivo, de blazer azul-claro" loading="lazy"></figure>
-      <figure><img src="img/v27.webp" alt="Iran Nogueira ao vivo, de blazer azul-claro" loading="lazy"></figure>
-      <figure><img src="img/v28.webp" alt="Iran Nogueira ao vivo, de blazer azul-claro" loading="lazy"></figure>
-      <figure><img src="img/v29.webp" alt="Iran Nogueira ao vivo, de blazer azul-claro" loading="lazy"></figure>
-      <figure><img src="img/v30.webp" alt="Iran Nogueira ao vivo, de blazer azul-claro" loading="lazy"></figure>
-      <figure><img src="img/v31.webp" alt="Iran Nogueira ao vivo, de blazer azul-claro" loading="lazy"></figure>
-    </div>
-  </div>
-</section>
-
-<section class="band wed" id="casamento">
-  <div class="wrap">
-    <div class="eyebrow">Show em destaque</div>
-    <h2>Casamento <span class="gold">Kris &amp; Diego</span></h2>
-    <p class="lead">Banda completa, palco de painéis de LED e a pista inteira cantando junto. Um dos casamentos mais badalados do ano, no Rio de Janeiro.</p>
-    <figure class="feat" data-src="img/c14.webp"><img src="img/c14.webp" alt="Iran Nogueira e banda no palco do casamento de Kris e Diego" loading="lazy"><figcaption>Iran Nogueira e banda no casamento de Kris &amp; Diego</figcaption></figure>
-    <div class="wgrid" id="wgrid">
-      <figure class="big"><img src="img/c4.webp" alt="Iran Nogueira cantando para os noivos Kris e Diego" loading="lazy"></figure>
-      <figure><img src="img/c7.webp" alt="Iran Nogueira animando o público" loading="lazy"></figure>
-      <figure><img src="img/c15.webp" alt="Iran Nogueira sorrindo no palco" loading="lazy"></figure>
-      <figure><img src="img/c3.webp" alt="Primeira dança dos noivos com Iran Nogueira cantando" loading="lazy"></figure>
-      <figure><img src="img/c6.webp" alt="Iran Nogueira cantando com emoção" loading="lazy"></figure>
-      <figure><img src="img/c12.webp" alt="Público cantando com Iran Nogueira" loading="lazy"></figure>
-      <figure><img src="img/c11.webp" alt="Iran Nogueira no palco" loading="lazy"></figure>
-      <figure class="big"><img src="img/c13.webp" alt="Iran Nogueira no centro do palco" loading="lazy"></figure>
-      <figure><img src="img/c2.webp" alt="Noivos no palco com Iran Nogueira" loading="lazy"></figure>
-      <figure><img src="img/c1.webp" alt="Iran Nogueira e banda" loading="lazy"></figure>
-      <figure><img src="img/c9.webp" alt="Convidado faz selfie com Iran Nogueira" loading="lazy"></figure>
-      <figure><img src="img/c10.webp" alt="Iran Nogueira cantando de óculos" loading="lazy"></figure>
-      <figure><img src="img/c16.webp" alt="Iran Nogueira com o público de mãos para o alto" loading="lazy"></figure>
-      <figure><img src="img/c8.webp" alt="Iran Nogueira cantando" loading="lazy"></figure>
-    </div>
-    <p class="credit">Fotos: @lenineserejofoto</p>
   </div>
 </section>
 
@@ -334,7 +274,7 @@ footer{padding:30px max(5vw,18px);border-top:1px solid var(--line);color:var(--m
       <article><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 9h16v11H4z"/><path d="M12 9V5M8 5l4 4 4-4"/></svg></div><h3>Festas e aniversários</h3><p>Repertório sob medida para a sua festa ficar inesquecível.</p></article>
       <article><div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14.5 20c0-2.2 1.3-4 3.5-4"/></svg></div><h3>Eventos corporativos</h3><p>Confraternizações e eventos de empresa com música de qualidade.</p></article>
     </div>
-    <div class="stages"><b>Já passou por</b><span>Seu Bastião Pub · Presidente Prudente</span><span>Tatu Bola</span><span>Peppa Burguer</span><span>Casamento Kris &amp; Diego · Rio de Janeiro</span><span>Gravação do DVD Pocket · Guararema</span><span>Pod no Recanto Sertanejo</span></div>
+    <div class="stages"><b>Já passou por</b><span>Seu Bastião Pub · Presidente Prudente</span><span>Tatu Bola</span><span>Peppa Burguer</span><span>Casamento Kris &amp; Diego · Rio de Janeiro</span><span>Gravação do DVD · Guararema</span><span>Pod no Recanto Sertanejo</span></div>
   </div>
 </section>
 
@@ -360,15 +300,72 @@ footer{padding:30px max(5vw,18px);border-top:1px solid var(--line);color:var(--m
 </section>
 
 <footer><span>© 2026 Iran Nogueira · Cantor e Compositor</span><span>@irannogueiracantor</span><div class="credit">Site desenvolvido por <b>Renato Costa</b> · Quer um site profissional e seguro assim para você ou para o seu negócio? <a href="https://wa.me/5567992431483?text=Ol%C3%A1%20Renato%2C%20vi%20o%20site%20do%20Iran%20Nogueira%20e%20quero%20um%20site%20tamb%C3%A9m!" target="_blank" rel="noopener">Fale comigo no WhatsApp →</a></div></footer>
-<div class="lb" id="lb"><button id="lbx" aria-label="Fechar">×</button><img id="lbi" alt=""></div>
+
+<div class="viewer" id="viewer" aria-hidden="true">
+  <div class="vhead"><span class="vtitle" id="vtitle"></span><span class="vcount" id="vcount"></span><button class="vclose" id="vclose" aria-label="Fechar álbum">×</button></div>
+  <div class="vgrid" id="vgrid"></div>
+  <p class="vcredit" id="vcredit" hidden></p>
+</div>
+
+<div class="lb" id="lb"><button class="lbx" id="lbx" aria-label="Fechar">×</button><button class="lbnav lbprev" id="lbprev" aria-label="Foto anterior">‹</button><img id="lbi" alt=""><button class="lbnav lbnext" id="lbnext" aria-label="Próxima foto">›</button></div>
 <script>
 {const t=new Date('2026-12-08T19:30:00-03:00'),cd=document.getElementById('cd');function u(){const d=t-new Date();if(d<=0){cd.hidden=true;return}cd.hidden=false;document.getElementById('cdd').textContent=Math.floor(d/864e5);document.getElementById('cdh').textContent=Math.floor(d/36e5)%24;document.getElementById('cdm').textContent=Math.floor(d/6e4)%60}u();setInterval(u,3e4)}
 {
 const $=s=>document.querySelector(s);
+
+/* Dados dos álbuns */
+const mk=(n,a)=>({s:'img/'+n+'.webp',a:a});
+const ALB={
+  palco:{t:'No palco',imgs:[
+    mk('g1','Iran Nogueira de blazer vinho cantando'),mk('p1','Iran Nogueira cantando ao vivo'),mk('p4','Iran Nogueira e banda no palco'),mk('p8','Iran Nogueira cantando'),mk('p3','Iran Nogueira no palco'),mk('p6','Iran Nogueira em evento'),mk('p5','Iran Nogueira com músicos'),mk('p10','Iran Nogueira em show'),mk('p7','Iran Nogueira cantando'),mk('g8','Iran Nogueira e banda no Inverno Guararema 2026'),mk('g9','Iran Nogueira com sanfona e violão no palco'),mk('g5','Iran Nogueira cantando sob luz roxa'),mk('g3','Iran Nogueira cantando em preto e branco'),mk('g2','Iran Nogueira no palco de blazer vinho'),mk('g10','Iran Nogueira cantando no Inverno Guararema'),mk('g7','Iran Nogueira cantando no palco'),mk('g13','Iran Nogueira no palco do Festival de Inverno de Guararema'),mk('g4','Iran Nogueira de perfil cantando'),mk('g11','Iran Nogueira cantando com o sanfoneiro'),mk('g6','Iran Nogueira conversando com o público'),mk('g12','Iran Nogueira cantando com o violonista'),mk('g14','Iran Nogueira cantando com a banda'),mk('g15','Iran Nogueira e banda sob luz dourada')
+  ]},
+  aovivo:{t:'Ao vivo',imgs:(()=>{const a=[mk('v0','Iran Nogueira ao vivo com a banda')];for(let i=1;i<=31;i++)a.push(mk('v'+i,'Iran Nogueira ao vivo'));return a})()},
+  casamento:{t:'Casamento Kris & Diego',cr:'Fotos: @lenineserejofoto',imgs:[
+    mk('c14','Iran Nogueira e banda no palco do casamento de Kris e Diego'),mk('c4','Iran Nogueira cantando para os noivos Kris e Diego'),mk('c7','Iran Nogueira animando o público'),mk('c15','Iran Nogueira sorrindo no palco'),mk('c3','Primeira dança dos noivos com Iran Nogueira cantando'),mk('c6','Iran Nogueira cantando com emoção'),mk('c12','Público cantando com Iran Nogueira'),mk('c11','Iran Nogueira no palco'),mk('c13','Iran Nogueira no centro do palco'),mk('c2','Noivos no palco com Iran Nogueira'),mk('c1','Iran Nogueira e banda'),mk('c9','Convidado faz selfie com Iran Nogueira'),mk('c10','Iran Nogueira cantando de óculos'),mk('c16','Iran Nogueira com o público de mãos para o alto'),mk('c8','Iran Nogueira cantando')
+  ]}
+};
+
+/* Visualizador do álbum */
+const viewer=$('#viewer'),vgrid=$('#vgrid'),vtitle=$('#vtitle'),vcount=$('#vcount'),vcredit=$('#vcredit');
+let curList=[];
+function openAlbum(key){
+  const al=ALB[key];if(!al)return;curList=al.imgs;
+  vtitle.textContent=al.t;vcount.textContent=al.imgs.length+' fotos';
+  vgrid.innerHTML=al.imgs.map((im,i)=>'<figure data-i="'+i+'"><img src="'+im.s+'" alt="'+im.a.replace(/"/g,'&quot;')+'" loading="lazy"></figure>').join('');
+  if(al.cr){vcredit.textContent=al.cr;vcredit.hidden=false}else vcredit.hidden=true;
+  vgrid.scrollTop=0;viewer.classList.add('on');viewer.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+}
+function closeAlbum(){viewer.classList.remove('on');viewer.setAttribute('aria-hidden','true');document.body.style.overflow=''}
+document.querySelectorAll('.album').forEach(el=>{
+  el.addEventListener('click',()=>openAlbum(el.dataset.album));
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openAlbum(el.dataset.album)}});
+});
+$('#vclose').onclick=closeAlbum;
+
+/* Lightbox (imagem única, com navegação dentro do álbum) */
+const lb=$('#lb'),lbi=$('#lbi'),lbprev=$('#lbprev'),lbnext=$('#lbnext');
+let lbList=[],lbIdx=0;
+function showLb(){const im=lbList[lbIdx];lbi.src=im.s||im.src;lbi.alt=im.a||im.alt||'';const multi=lbList.length>1;lbprev.hidden=!multi;lbnext.hidden=!multi}
+function openLb(list,idx){lbList=list;lbIdx=idx;showLb();lb.classList.add('on')}
+function closeLb(){lb.classList.remove('on')}
+lbprev.onclick=e=>{e.stopPropagation();lbIdx=(lbIdx-1+lbList.length)%lbList.length;showLb()};
+lbnext.onclick=e=>{e.stopPropagation();lbIdx=(lbIdx+1)%lbList.length;showLb()};
+$('#lbx').onclick=closeLb;
+lb.onclick=e=>{if(e.target===lb)closeLb()};
+
+/* clique nas fotos do álbum abre o lightbox dentro daquele álbum */
+vgrid.addEventListener('click',e=>{const f=e.target.closest('figure[data-i]');if(!f)return;openLb(curList,+f.dataset.i)});
+/* flyer do DVD e fotos do ensaio abrem imagem única */
+document.addEventListener('click',e=>{const i=e.target.closest('.flyer, .shoot img');if(!i)return;openLb([{src:i.src,alt:i.alt}],0)});
+
+document.addEventListener('keydown',e=>{
+  if(lb.classList.contains('on')){if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft'&&!lbprev.hidden)lbprev.onclick(e);if(e.key==='ArrowRight'&&!lbnext.hidden)lbnext.onclick(e);return}
+  if(viewer.classList.contains('on')&&e.key==='Escape')closeAlbum();
+});
+
+/* clipe, menu, header e animações */
 $('#playv').onclick=()=>{$('#video').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/f797nuM0sKo?autoplay=1&rel=0" title="Me Tira de Perto de Mim – Clipe oficial" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'};
-const lb=$('#lb');document.addEventListener('click',e=>{const i=e.target.closest('#gal figure img, #avgal figure img, #wgrid figure img, .feat img, .flyer');if(!i)return;$('#lbi').src=i.src;$('#lbi').alt=i.alt;lb.classList.add('on')});
-$('#lbx').onclick=()=>lb.classList.remove('on');lb.onclick=e=>{if(e.target===lb)lb.classList.remove('on')};document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
-const top=$('#top');const s=()=>top.classList.toggle('solid',scrollY>30);addEventListener('scroll',s,{passive:true});s();
+const top=$('#top');const sc=()=>top.classList.toggle('solid',scrollY>30);addEventListener('scroll',sc,{passive:true});sc();
 const nav=$('#nav'),b=$('#burger');b.onclick=()=>{const o=nav.classList.toggle('open');b.setAttribute('aria-expanded',o)};nav.onclick=e=>{if(e.target.tagName==='A')nav.classList.remove('open')};
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});document.querySelectorAll('.fade').forEach(el=>io.observe(el));}else document.querySelectorAll('.fade').forEach(el=>el.classList.add('in'));
 }
